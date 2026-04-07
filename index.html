@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Text DB</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: monospace;
+    }
+
+    textarea {
+      width: 100vw;
+      height: 100vh;
+      background: black;
+      color: white;
+      border: none;
+      outline: none;
+      resize: none;
+      font-size: 16px;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+
+<textarea id="text" placeholder="type..." oninput="save()"></textarea>
+
+<script>
+function save() {
+  localStorage.setItem('textDB', document.getElementById('text').value);
+}
+
+window.onload = function() {
+  document.getElementById('text').value = localStorage.getItem('textDB') || '';
+};
+</script>
+
+</body>
+</html>
